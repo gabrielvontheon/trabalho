@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estatística e probabilidade</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e4ece8;color:#163934;font:clamp(17px,2.1vw,25px)/1.42 system-ui,sans-serif}.shell{max-width:1120px;margin:auto;padding:clamp(12px,4vw,46px)}header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-size:15px;font-weight:700;margin-bottom:12px}progress{width:100%;height:7px;display:block;accent-color:#337b70;margin-bottom:16px}.slide{background:#fffdf5;border:1px solid #c5d4cd;border-radius:24px;padding:clamp(20px,5vw,66px);min-height:min(61vh,610px);margin-bottom:16px;box-shadow:0 12px 28px #16393412}.cover{background:#163934;color:#fffdf5}.cover h1{max-width:11ch;font-size:clamp(43px,8vw,95px)}h1,h2{font-size:clamp(32px,5.6vw,67px);line-height:1.04;letter-spacing:-.045em;margin:0 0 .42em}p{margin:.65em 0;max-width:65ch}.note,.formula,details{background:#e4f0e9;padding:.8em 1em;border-radius:14px;margin:1em 0}.note p:first-child{margin-top:0}.note p:last-child{margin-bottom:0}.formula{font-size:clamp(21px,4vw,42px);font-weight:750;font-variant-numeric:tabular-nums}.chips{display:flex;flex-wrap:wrap;gap:.42em;margin:1em 0}.chips>*{display:grid;place-items:center;width:2.45em;height:2.45em;background:#e4f0e9;border-radius:12px}.chips strong{background:#174a47;color:white}.motif{display:flex;align-items:flex-end;gap:12px;height:94px;margin-top:30px}.motif i{width:clamp(26px,8vw,90px);height:34%;background:#55a596;border-radius:5px}.motif i:nth-child(2){height:71%}.motif i:nth-child(3){height:52%;background:#eaa956}.motif i:nth-child(4){height:100%}table{width:100%;border-collapse:collapse;font-size:.84em}td,th{padding:.35em .5em;text-align:left;border-bottom:1px solid #cadad2}thead,tfoot{background:#e4f0e9}caption,figcaption{text-align:left;font-weight:700;margin-bottom:.45em}figure{margin:1em 0}.bar{display:grid;align-items:center;grid-template-columns:4.4em 1fr 1em;gap:.6em;margin:.45em 0}.track{background:#e4f0e9;border-radius:5px}.track i{display:block;height:1em;border-radius:5px;background:#337b70}.axis{font-size:.72em}.pie-wrap{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(16px,4vw,50px)}.pie{width:clamp(145px,23vw,260px);aspect-ratio:1;border-radius:50%;background:conic-gradient(#174a47 0 20%,#55a596 20% 60%,#d58b3e 60% 80%,#a55a67 80%)}.legend{list-style:none;padding:0;margin:0}.legend li{display:grid;grid-template-columns:1em 4.4em auto;align-items:center;gap:.45em;margin:.25em 0}.legend i{width:.85em;height:.85em;border-radius:3px}.recap{padding-left:1.2em}.recap li{margin:.5em 0}button{font:700 15px system-ui;color:#fff;background:#174a47;border:0;border-radius:8px;padding:12px 16px;cursor:pointer}button:disabled{opacity:.45;cursor:default}summary{cursor:pointer;font-weight:700}:focus-visible{outline:3px solid #9f5025;outline-offset:4px}.js-only{display:none}html.js header.js-only,html.js nav.js-only{display:flex}html.js progress.js-only{display:block}
+:root{color-scheme:light;--ink:#142c36;--muted:#465e65;--paper:#fffcf3;--mint:#c7f4d3}
+body{background:radial-gradient(ellipse at 12% 0%,#e8f6ee,transparent 55%),#dfe9ea;color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif}
+.shell{max-width:1190px;padding:clamp(14px,3vw,38px)}
+header{color:#294751;letter-spacing:.04em}#status{font-variant-numeric:tabular-nums;letter-spacing:0}
+progress{appearance:none;height:5px;border:0;border-radius:12px;background:#bfcfd0;overflow:hidden}
+progress::-webkit-progress-bar{background:#bfcfd0}progress::-webkit-progress-value{background:#216a58;transition:width .32s ease}progress::-moz-progress-bar{background:#216a58}
+.slide{position:relative;isolation:isolate;min-height:min(68vh,620px);background:var(--paper);color:var(--ink);border:1px solid #c4d1cf;border-radius:28px;padding:clamp(25px,5vw,70px);box-shadow:0 18px 50px #233c4921}
+.slide:not(.cover)::before{content:"";display:block;width:52px;height:5px;border-radius:8px;background:#378b74;margin-bottom:clamp(16px,2.3vw,28px)}
+h2{max-width:22ch}p{color:var(--muted)}b,strong{color:var(--ink)}
+.cover{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(22px,5vw,72px);background:radial-gradient(ellipse at 95% 15%,#236b62,transparent 62%),#102f38;color:#fbfff9}
+.cover[hidden]{display:none}.cover h1{font-size:clamp(43px,7.5vw,98px);max-width:none}.cover p{color:#d8f0e7;font-size:clamp(17px,2.2vw,25px);max-width:30ch}
+.motif{height:clamp(140px,29vw,340px);margin:0;padding:8%;align-self:center;justify-content:center;gap:6%;border:1px solid #e1fff841;border-radius:20px;background:repeating-linear-gradient(0deg,transparent 0 calc(25% - 1px),#e1fff828 calc(25% - 1px) 25%),#d6fff20b}
+.motif i{width:18%;background:#a2e5c1;border-radius:7px 7px 2px 2px}.motif i:nth-child(3){background:#f6ba70}
+.note,.formula,details{background:#e5f3ec;border:1px solid #c5e2d3;border-radius:16px}.formula{color:#114a3d;width:fit-content;max-width:100%;border-inline-start:5px solid #398b75}
+.chips>*{background:#e5f3ec;border:1px solid #c5e2d3}.chips strong{background:#155849;color:white}
+table{overflow-wrap:normal}td,th{border-color:#d4ded8}thead,tfoot{background:#e5f3ec}tbody tr:nth-child(even){background:#f2f5eb}
+.track{background:#e2ebe5}.track i{background:linear-gradient(90deg,#256b5a,#398d78)}.pie{box-shadow:0 0 0 6px #fff,0 6px 18px #193b4226}
+nav{justify-content:flex-end}button{color:white;background:#174e43;border-radius:11px;padding:12px 18px}button:hover:not(:disabled){background:#246f5e}#prev{color:#174e43;background:#f6fbf8;border:1px solid #adc4bc}
+@media(max-width:650px){.cover{grid-template-columns:1fr}.motif{height:130px;max-width:340px}.slide{border-radius:19px;min-height:0}.cover{min-height:62vh}nav button{flex:1}}
+@media(prefers-reduced-motion:reduce){progress::-webkit-progress-value{transition:none}}
+
+@page{size:A4 landscape;margin:12mm}@media print{body,.slide,.cover{background:white;color:#163934}.cover p{color:#163934}.slide{transform:none!important;opacity:1!important}body{font-size:20px}.shell{max-width:none;padding:0}html.js .js-only{display:none!important}.slide,.slide[hidden]{display:block!important;break-after:page;min-height:0;box-shadow:none;margin:0;padding:22px;border:0}.slide:last-child{break-after:auto}h1,h2{font-size:40px}.cover h1{font-size:68px}.pie{width:150px}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="js-only"><span>Matemática</span><span id="status" aria-live="polite"></span></header>
+<progress class="js-only" id="progress" aria-label="Progresso da apresentação"></progress>
+<main><section class="slide cover" aria-labelledby="title-0"><div><h1 id="title-0" tabindex="-1">Estatística e probabilidade</h1><p>Como resumir dados, interpretar gráficos e calcular as chances de um acontecimento.</p></div><div class="motif" aria-hidden="true"><i></i><i></i><i></i><i></i></div></section>
+<section class="slide" aria-labelledby="title-1"><h2 id="title-1" tabindex="-1">O que é estatística?</h2><p>Estatística é a área da matemática que coleta, organiza, analisa e interpreta dados.</p><div class="note"><b>Pergunta de pesquisa</b><br>Quantos livros cada aluno de uma turma leu no último mês?</div><p><b>População</b> é o grupo que queremos estudar, como a turma inteira. <b>Amostra</b> é uma parte desse grupo, como cinco alunos entrevistados.</p></section>
+<section class="slide" aria-labelledby="title-2"><h2 id="title-2" tabindex="-1">Os dados da pesquisa</h2><p>Neste exemplo fictício, cinco alunos informaram quantos livros leram no mês.</p><div class="chips"><span>1</span><span>2</span><span>2</span><span>3</span><span>7</span></div><p>A quantidade de livros é um dado <b>quantitativo</b>. O gênero de livro favorito seria um dado <b>qualitativo</b>.</p></section>
+<section class="slide" aria-labelledby="title-3"><h2 id="title-3" tabindex="-1">Média aritmética</h2><p>Some os valores e divida o resultado pela quantidade de observações.</p><div class="formula">(1 + 2 + 2 + 3 + 7) ÷ 5 = 3</div><p>Os alunos leram, em média, <b>3 livros</b>. Um valor alto, como 7, pode puxar a média para cima.</p></section>
+<section class="slide" aria-labelledby="title-4"><h2 id="title-4" tabindex="-1">Mediana</h2><p>Ordene os dados. Quando há uma quantidade ímpar de valores, a mediana é o valor na posição central.</p><div class="chips"><span>1</span><span>2</span><strong>2</strong><span>3</span><span>7</span></div><p>A mediana é <b>2 livros</b>. Com uma quantidade par de valores, calcule a média dos dois centrais. Em 1, 2, 3, 7, a mediana é (2 + 3) ÷ 2 = <b>2,5</b>.</p></section>
+<section class="slide" aria-labelledby="title-5"><h2 id="title-5" tabindex="-1">Moda</h2><p>A moda é o valor que aparece com maior frequência.</p><div class="chips"><span>1</span><strong>2</strong><strong>2</strong><span>3</span><span>7</span></div><p>A moda é <b>2 livros</b>, pois esse valor aparece duas vezes. Se dois valores empatam pela maior frequência, como em 1, 1, 2, 2, 3, há duas modas.</p></section>
+<section class="slide" aria-labelledby="title-6"><h2 id="title-6" tabindex="-1">Tabela de frequências</h2><p>A frequência absoluta é a contagem. A relativa indica a parcela do total.</p><table><caption>Livros lidos no mês por cinco alunos</caption><thead><tr><th scope="col">Livros</th><th scope="col">Alunos</th><th scope="col">Frequência relativa</th></tr></thead><tbody><tr><th scope="row">1</th><td>1</td><td>20%</td></tr><tr><th scope="row">2</th><td>2</td><td>40%</td></tr><tr><th scope="row">3</th><td>1</td><td>20%</td></tr><tr><th scope="row">7</th><td>1</td><td>20%</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td>5</td><td>100%</td></tr></tfoot></table></section>
+<section class="slide" aria-labelledby="title-7"><h2 id="title-7" tabindex="-1">Gráfico de barras</h2><p>O comprimento das barras compara o número de alunos em cada categoria.</p><figure><figcaption>Livros lidos no mês por cinco alunos</figcaption><div class="bar"><span>1 livro</span><div class="track"><i style="width:50%"></i></div><b>1</b></div><div class="bar"><span>2 livros</span><div class="track"><i style="width:100%"></i></div><b>2</b></div><div class="bar"><span>3 livros</span><div class="track"><i style="width:50%"></i></div><b>1</b></div><div class="bar"><span>7 livros</span><div class="track"><i style="width:50%"></i></div><b>1</b></div><p class="axis">Frequência em número de alunos</p></figure></section>
+<section class="slide" aria-labelledby="title-8"><h2 id="title-8" tabindex="-1">Gráfico de setores</h2><p>Cada fatia representa uma parte do total. Os ângulos das fatias são proporcionais às porcentagens.</p><figure class="pie-wrap"><div class="pie" aria-hidden="true"></div><ul class="legend"><li><i style="background:#174a47"></i>1 livro <b>20%</b></li><li><i style="background:#55a596"></i>2 livros <b>40%</b></li><li><i style="background:#d58b3e"></i>3 livros <b>20%</b></li><li><i style="background:#a55a67"></i>7 livros <b>20%</b></li></ul></figure></section>
+<section class="slide" aria-labelledby="title-9"><h2 id="title-9" tabindex="-1">Probabilidade</h2><p>A probabilidade mede a chance de um evento acontecer. Ela vai de <b>0</b> (impossível) a <b>1</b> (certo), ou de 0% a 100%.</p><div class="note"><p><b>Espaço amostral</b> é o conjunto de todos os resultados possíveis. Em um dado comum, temos {1, 2, 3, 4, 5, 6}.</p><p><b>Evento</b> é um conjunto de resultados que satisfazem uma condição. Sair um número par corresponde a {2, 4, 6}.</p></div></section>
+<section class="slide" aria-labelledby="title-10"><h2 id="title-10" tabindex="-1">Qual é a chance de sair um número par?</h2><p>Quando todos os resultados são igualmente prováveis, dividimos o número de resultados favoráveis pelo total de resultados possíveis.</p><div class="formula">P(número par) = 3 ÷ 6 = ½ = 50%</div><p>Em um dado justo, há 3 faces pares entre as 6 faces. A chance de sair um número ímpar também é 50%.</p></section>
+<section class="slide" aria-labelledby="title-11"><h2 id="title-11" tabindex="-1">Probabilidade a partir da tabela</h2><p>Um dos cinco alunos será escolhido por sorteio, com a mesma chance para cada um. Qual é a probabilidade de escolher alguém que leu <b>pelo menos 3 livros</b>?</p><div class="formula">P(pelo menos 3) = (1 + 1) ÷ 5 = 40%</div><p>Um aluno leu 3 livros e outro leu 7. Os dois atendem à condição.</p></section>
+<section class="slide" aria-labelledby="title-12"><h2 id="title-12" tabindex="-1">Exercício de revisão</h2><p>Cinco alunos resolveram <b>2, 4, 4, 5 e 10</b> questões de uma lista. Calcule a média, a mediana e a moda. Depois, determine a chance de sortear um aluno que resolveu mais de 4 questões.</p><details><summary>Ver resolução</summary><p><b>Média</b> (2 + 4 + 4 + 5 + 10) ÷ 5 = 5.<br><b>Mediana</b> 4, o terceiro valor.<br><b>Moda</b> 4, o único valor que se repete.<br><b>Probabilidade</b> 2 ÷ 5 = 40%, pois 5 e 10 são maiores que 4.</p></details></section>
+<section class="slide" aria-labelledby="title-13"><h2 id="title-13" tabindex="-1">Conclusão</h2><ul class="recap"><li>A <b>média</b> distribui o total igualmente entre as observações.</li><li>A <b>mediana</b> indica o centro dos valores ordenados.</li><li>A <b>moda</b> indica o valor mais frequente.</li><li><b>Tabelas e gráficos</b> organizam e apresentam os dados.</li><li>A <b>probabilidade</b> expressa a chance de um evento.</li></ul></section></main>
+<nav class="js-only" aria-label="Navegação dos slides"><button id="prev" type="button">← Anterior</button><button id="next" type="button">Próximo →</button></nav>
+</div>
+<script>
+const slides = Array.from(document.querySelectorAll(".slide"));
+const status = document.querySelector("#status");
+const progress = document.querySelector("#progress");
+const previous = document.querySelector("#prev");
+const next = document.querySelector("#next");
+let current = 0;
+let transition;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+function show(index, focusHeading = false) {
+  const target = Math.max(0, Math.min(slides.length - 1, index));
+  if (focusHeading && target === current) return;
+  const direction = Math.sign(target - current);
+  transition?.cancel();
+  current = target;
+  slides.forEach((slide, number) => { slide.hidden = number !== current; });
+  status.textContent = 'Slide ' + (current + 1) + ' de ' + slides.length;
+  progress.value = current + 1;
+  previous.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
+  if (focusHeading) {
+    const slide = slides[current];
+    slide.querySelector("h1, h2").focus({ preventScroll: true });
+    if (!reducedMotion.matches && typeof slide.animate === "function") {
+      transition = slide.animate([
+        { opacity: 0, transform: 'translateX(' + direction * 24 + 'px)' },
+        { opacity: 1, transform: "translateX(0)" }
+      ], { duration: 320, easing: "cubic-bezier(.2,.75,.25,1)" });
+    }
+    window.scrollTo(0, 0);
+  }
+}
+previous.addEventListener("click", () => show(current - 1, true));
+next.addEventListener("click", () => show(current + 1, true));
+document.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    show(current + (event.key === "ArrowLeft" ? -1 : 1), true);
+  }
+});
+progress.max = slides.length;
+show(0);
+document.documentElement.classList.add("js");
+</script>
+</body>
+</html>
+
